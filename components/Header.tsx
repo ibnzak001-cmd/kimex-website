@@ -1,12 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-
-const links = [
-  ["Home", "/"],
-  ["Services", "/services"],
-  ["About", "/about"],
-  ["Contact", "/contact"],
-];
+import Menu from "./Menu";
 
 export default function Header() {
   return (
@@ -15,17 +9,7 @@ export default function Header() {
         <Link href="/" className="mr-auto text-2xl font-bold text-blue-600">
           {site.name}
         </Link>
-        {links.map(([label, href]) => (
-          <Link key={href} href={href}>
-            {label}
-          </Link>
-        ))}
-        <Link
-          href="/book"
-          className="rounded-lg bg-blue-600 px-4 py-2 text-white"
-        >
-          Book Now
-        </Link>
+        <Menu />
       </nav>
     </header>
   );

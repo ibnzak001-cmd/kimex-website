@@ -3,7 +3,7 @@ import { sql } from "@/lib/db";
 import { isAdmin } from "@/lib/auth";
 import { updateStatus } from "./actions";
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   if (!isAdmin((await headers()).get("authorization")))
