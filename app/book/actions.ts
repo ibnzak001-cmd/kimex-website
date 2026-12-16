@@ -24,9 +24,11 @@ export async function createBooking(form: FormData) {
   const validService = site.services.some((s) => s.title === service);
   if (!name || !phone || !validService) redirect("/book?error=1");
 
+  const reference = crypto.randomUUID().slice(0, 6).toUpperCase();
+
   await sql`
-    INSERT INTO bookings (name, phone, service, address, preferred_date, message)
-    VALUES (${name}, ${phone}, ${service}, ${address}, ${date || null}, ${message})
+    INSERT INTO bookings (reference, name, phone, service, address, preferred_date, message)
+    VALUES (${reference}, ${name}, ${phone}, ${service}, ${address}, ${date || null}, ${message})
   `;
 
   try {
@@ -39,5 +41,7 @@ export async function createBooking(form: FormData) {
     console.error("Email failed:", error);
   }
 
-  redirect("/book?sent=1");
+  redirect(
+    `/book/thanks?ref=${reference}&service=${encodeURIComponent(service)}`,
+  );
 }

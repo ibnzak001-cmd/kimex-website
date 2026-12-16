@@ -11,7 +11,10 @@ export async function updateStatus(form: FormData) {
 
   const id = Number(form.get("id"));
   const status = String(form.get("status"));
-  if (!Number.isInteger(id) || !["new", "contacted", "done"].includes(status))
+  if (
+    !Number.isInteger(id) ||
+    !["new", "contacted", "confirmed", "done"].includes(status)
+  )
     return;
 
   await sql`UPDATE bookings SET status = ${status} WHERE id = ${id}`;
