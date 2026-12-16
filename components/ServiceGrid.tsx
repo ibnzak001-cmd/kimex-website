@@ -18,6 +18,9 @@ export default function ServiceGrid() {
           <div className="p-5">
             <h3 className="text-lg font-semibold">{s.title}</h3>
             <p className="my-2">{s.text}</p>
+            <p className="text-xl font-bold text-green-600">
+              {site.prices[s.title]}
+            </p>
             <Link href="/book" className="text-blue-600 underline">
               Book this service
             </Link>

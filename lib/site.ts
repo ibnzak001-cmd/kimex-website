@@ -41,4 +41,11 @@ export const site = {
     name: string;
     text: string;
   }[],
+  prices: {
+    "AC Installation": "₦15,000",
+    "AC Maintenance": "₦5,000",
+    "AC Servicing": "₦8,000",
+    "Washing Machine Repair": "₦3,000",
+    "Fridge Repair": "₦4,000",
+  } as Record<string, string>,
 };

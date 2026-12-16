@@ -6,6 +6,9 @@ export default function Footer() {
       <p>
         {site.name} · {site.address} · {site.phone}
       </p>
+      <a href="/privacy" className="underline">
+        Privacy
+      </a>
       <a
         href={`https://wa.me/${site.whatsapp}`}
         target="_blank"
