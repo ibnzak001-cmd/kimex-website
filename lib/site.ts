@@ -3,6 +3,7 @@ export const site = {
   phone: "08032847223",
   whatsapp: "2348132847223",
   address: "LG Showroom, Ogooluwa",
+  url: "https://kimex-website.vercel.app",
   services: [
     {
       title: "AC Installation",
@@ -48,4 +49,19 @@ export const site = {
     "Washing Machine Repair": "₦3,000",
     "Fridge Repair": "₦4,000",
   } as Record<string, string>,
+  gallery: [] as string[],
+  faqs: [
+    {
+      q: "How do I book a repair?",
+      a: "Use the booking form, call us or send a WhatsApp message.",
+    },
+    {
+      q: "What should I include in my request?",
+      a: "The appliance, the problem you noticed and your address.",
+    },
+    {
+      q: "Which services do you offer?",
+      a: "AC installation, maintenance and servicing, plus fridge and washing machine repair.",
+    },
+  ],
 };
