@@ -50,7 +50,49 @@ export default function Home() {
         <h2 className="mb-4 text-2xl font-bold">Our Services</h2>
         <ServiceGrid />
       </section>
+      <section className="mx-auto max-w-5xl p-6">
+        <h2 className="mb-4 text-2xl font-bold">How It Works</h2>
+        <ol className="grid gap-4 sm:grid-cols-3">
+          {["Send your request", "We contact you", "We handle the job"].map(
+            (step, i) => (
+              <li key={step} className="rounded-xl border border-gray-300 p-5">
+                <span className="text-3xl font-bold text-blue-600">
+                  {i + 1}
+                </span>
+                <p>{step}</p>
+              </li>
+            ),
+          )}
+        </ol>
+      </section>
+
+      {site.gallery.length > 0 && (
+        <section className="mx-auto max-w-5xl p-6">
+          <h2 className="mb-4 text-2xl font-bold">Our Work</h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {site.gallery.map((src) => (
+              <Photo
+                key={src}
+                src={src}
+                alt={`Work by ${site.name}`}
+                className="aspect-square w-full rounded-lg"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       <Reviews />
+
+      <section className="mx-auto max-w-3xl p-6">
+        <h2 className="mb-4 text-2xl font-bold">Questions</h2>
+        {site.faqs.map((f) => (
+          <details key={f.q} className="border-b border-gray-300 py-3">
+            <summary className="cursor-pointer font-semibold">{f.q}</summary>
+            <p className="mt-2">{f.a}</p>
+          </details>
+        ))}
+      </section>
     </main>
   );
 }
