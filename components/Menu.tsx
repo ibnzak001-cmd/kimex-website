@@ -28,7 +28,16 @@ export default function Menu() {
         className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 sm:flex sm:w-auto sm:flex-row`}
       >
         {links.map(([label, href]) => (
-          <Link key={href} href={href} onClick={() => setOpen(false)}>
+          <Link
+            key={href}
+            href={href}
+            onClick={() => setOpen(false)}
+            className={
+              href === "/book"
+                ? "rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white shadow hover:bg-blue-500"
+                : "py-2 hover:text-blue-600"
+            }
+          >
             {label}
           </Link>
         ))}

@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-300 p-6 pb-24 text-center text-sm">
+    <footer className="bg-slate-950 p-6 pb-24 text-center text-sm text-slate-300">
       <p>
         {site.name} · {site.address} · {site.phone}
       </p>

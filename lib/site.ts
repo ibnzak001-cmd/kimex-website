@@ -18,19 +18,14 @@ export const site = {
     { title: "Fridge Repair", text: "Fixes for cooling and power problems." },
   ],
   images: {
-    hero: "https://unsplash.com/photos/washing-mashine-is-leaked-working-man-plumber-repairs-a-washing-machine-in-laundry-rlDXqiohs4g",
-    about:
-      "https://unsplash.com/photos/a-portrait-group-photo-of-machanic-team-smilling-in-front-of-garage-with-thumb-up-the-professional-engineer-colleague-in-uniform-teamwork-concept-bf1USHp1aW4",
+    hero: "/hero.jpg",
+    about: "/about.jpg",
     services: {
-      "AC Installation":
-        "https://unsplash.com/photos/rear-view-of-a-man-cleaning-air-conditioning-system-HsNtqUNWOqk",
-      "AC Maintenance": "",
-      "AC Servicing":
-        "https://unsplash.com/photos/a-couple-of-men-standing-on-top-of-a-roof-iS5GDeLDk0E",
-      "Washing Machine Repair":
-        "https://unsplash.com/photos/2bzTQ4hkYMQ/download?force=true&w=800",
-      "Fridge Repair":
-        "https://www.istockphoto.com/photo/calling-appliance-repair-service-gm1454379016-490053509?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_top&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2FWashing-Machine-Repair&utm_term=Washing+Machine+Repair%3A%3A%3A%3A8d2b4ecc-4ccf-4abd-b30f-a24b12db04e5",
+      "AC Installation": "/services/ac-installation.jpg",
+      "AC Maintenance": "/services/ac-maintenance.jpg",
+      "AC Servicing": "/services/ac-servicing.jpg",
+      "Washing Machine Repair": "/services/washing-machine-repair.jpg",
+      "Fridge Repair": "/services/fridge-repair.jpg",
     } as Record<string, string>,
   },
   reviews: [

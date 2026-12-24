@@ -1,7 +1,8 @@
 import { site } from "@/lib/site";
 import { createBooking } from "./actions";
 
-const field = "w-full rounded-lg border border-gray-400 bg-transparent p-3";
+const field =
+  "w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200";
 
 export default async function BookPage({
   searchParams,
@@ -57,7 +58,14 @@ export default async function BookPage({
           autoComplete="off"
           className="hidden"
         />
-        <button className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white">
+        <button
+          className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white"
+          bg-accent-500
+          p-3
+          font-bold
+          text-slate-950
+          hover:bg-accent-400
+        >
           Send Request
         </button>
       </form>
