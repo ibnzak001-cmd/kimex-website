@@ -1,24 +1,33 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 import { sql } from "@/lib/db";
 import { isAdmin } from "@/lib/auth";
-import { updateStatus } from "./actions";
 import { site } from "@/lib/site";
 import { toIntl } from "@/lib/phone";
-import Link from "next/link";
+import { updateStatus } from "./actions";
 
-// export const dynamic = "force-dynamic";
+export const dynamic = "force-dynamic";
+
+const statuses = ["new", "contacted", "confirmed", "done"];
+
+const badge: Record<string, string> = {
+  new: "bg-amber-100 text-amber-800",
+  contacted: "bg-blue-100 text-blue-800",
+  confirmed: "bg-green-100 text-green-800",
+  done: "bg-slate-200 text-slate-700",
+};
 
 export default async function AdminPage({
   searchParams,
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
+  if (!isAdmin((await headers()).get("authorization"))) {
+    return <p className="p-6">Unauthorized</p>;
+  }
+
   const { status: raw = "all" } = await searchParams;
-  const filter = ["new", "contacted", "confirmed", "done"].includes(raw)
-    ? raw
-    : "all";
-  if (!isAdmin((await headers()).get("authorization")))
-    return <p>Unauthorized</p>;
+  const filter = statuses.includes(raw) ? raw : "all";
 
   const bookings = await sql`
     SELECT id, reference, name, phone, service, address, message, status,
@@ -27,9 +36,6 @@ export default async function AdminPage({
     FROM bookings WHERE (${filter} = 'all' OR status = ${filter})
     ORDER BY created_at DESC LIMIT 100
   `;
-
-  const wa = (phone: string, text: string) =>
-    `https://wa.me/${toIntl(phone)}?text=${encodeURIComponent(text)}`;
 
   const [stats] = await sql`
     SELECT
@@ -40,9 +46,26 @@ export default async function AdminPage({
     FROM bookings
   `;
 
+  const wa = (phone: string, text: string) =>
+    `https://wa.me/${toIntl(phone)}?text=${encodeURIComponent(text)}`;
+
   return (
     <main className="mx-auto max-w-3xl p-6">
-      <h1 className="mb-4 text-3xl font-bold">Bookings ({bookings.length})</h1>
+      <div className="mb-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-blue-950 to-blue-700 p-5 text-white shadow-lg">
+        <div>
+          <h1 className="text-2xl font-extrabold">{site.name} Admin</h1>
+          <p className="text-sm text-blue-100">
+            Showing {bookings.length} booking(s)
+          </p>
+        </div>
+        <Link
+          href="/"
+          className="rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25"
+        >
+          View site
+        </Link>
+      </div>
+
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           ["New", stats.new_count],
@@ -60,8 +83,8 @@ export default async function AdminPage({
         ))}
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        {["all", "new", "contacted", "confirmed", "done"].map((s) => (
+      <div className="mb-5 flex flex-wrap items-center gap-2">
+        {["all", ...statuses].map((s) => (
           <Link
             key={s}
             href={`/admin?status=${s}`}
@@ -81,37 +104,67 @@ export default async function AdminPage({
           Download CSV
         </a>
       </div>
-      {bookings.length === 0 && <p>No bookings yet.</p>}
 
-      <div className="space-y-3">
+      {bookings.length === 0 && (
+        <p className="rounded-2xl bg-white p-6 text-center text-slate-600 ring-1 ring-slate-200">
+          No bookings here yet.
+        </p>
+      )}
+
+      <div className="space-y-4">
         {bookings.map((b) => (
-          <article key={b.id} className="rounded-lg border border-gray-400 p-4">
-            <p className="font-semibold">
-              #{b.reference} · {b.service}: {b.name}
-            </p>
+          <article
+            key={b.id}
+            className="rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-semibold text-slate-500">
+                  #{b.reference}
+                </p>
+                <h2 className="text-lg font-bold">{b.service}</h2>
+              </div>
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${badge[b.status] ?? badge.done}`}
+              >
+                {b.status}
+              </span>
+            </div>
+
+            <p className="mt-2 font-semibold">{b.name}</p>
             <a href={`tel:${b.phone}`} className="text-blue-600 underline">
               {b.phone}
             </a>
-            <p>{b.address}</p>
-            <p>{b.message}</p>
-            <p className="text-sm text-gray-500">
+            {b.address && <p className="text-slate-600">{b.address}</p>}
+            {b.message && (
+              <p className="mt-2 rounded-xl bg-slate-50 p-3 text-slate-700">
+                {b.message}
+              </p>
+            )}
+            <p className="mt-2 text-xs text-slate-500">
               Received {b.received}
-              {b.date && ` · Preferred ${b.date}`} · Status: {b.status}
+              {b.date && ` · Preferred ${b.date}`}
             </p>
-            <form action={updateStatus} className="mt-2 flex gap-2">
+
+            <form action={updateStatus} className="mt-3 flex flex-wrap gap-2">
               <input type="hidden" name="id" value={b.id} />
-              {["new", "contacted", "confirmed", "done"].map((s) => (
+              {statuses.map((s) => (
                 <button
                   key={s}
                   name="status"
                   value={s}
-                  className="rounded border px-3 py-1"
+                  className={`rounded-lg px-3 py-1 text-sm font-semibold capitalize ${
+                    b.status === s
+                      ? "bg-blue-600 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
                 >
                   {s}
                 </button>
               ))}
             </form>
-            <div className="mt-2 flex flex-wrap gap-2">
+
+            <div className="mt-3 flex flex-wrap gap-2">
               <a
                 href={wa(
                   b.phone,
@@ -119,7 +172,7 @@ export default async function AdminPage({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded bg-green-700 px-3 py-1 text-white"
+                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-600"
               >
                 Confirm on WhatsApp
               </a>
@@ -130,7 +183,7 @@ export default async function AdminPage({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded bg-blue-600 px-3 py-1 text-white"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
               >
                 Follow up
               </a>
