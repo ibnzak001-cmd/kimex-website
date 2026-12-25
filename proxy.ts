@@ -1,13 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { COOKIE, isValidToken } from "@/lib/session";
 
-export function proxy(request: NextRequest) {
-  if (isAdmin(request.headers.get("authorization"))) return NextResponse.next();
+export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/admin/login") return NextResponse.next();
 
-  return new NextResponse("Login required", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Admin"' },
-  });
+  if (await isValidToken(request.cookies.get(COOKIE)?.value)) {
+    return NextResponse.next();
+  }
+
+  const url = request.nextUrl.clone();
+  url.pathname = "/admin/login";
+  url.search = "";
+  return NextResponse.redirect(url);
 }
 
 export const config = { matcher: ["/admin/:path*"] };

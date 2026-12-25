@@ -62,4 +62,6 @@ export const site = {
   mapEmbed:
     "https://maps.google.com/maps?q=7.9597967,4.2128337&z=15&output=embed",
   mapLink: "https://maps.app.goo.gl/2tFSLTB1CcnXRuNLA",
+  social: { facebook: "#sfd", instagram: "#", x: "#" },
+  hours: ["Mon - Sat: 8:00 AM - 6:00 PM", "Sunday: Closed"],
 };

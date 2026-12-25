@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { sql } from "@/lib/db";
 import { sendBookingEmail } from "@/lib/mail";
 import { site } from "@/lib/site";
+import { bookingEmailHtml } from "@/lib/emailTemplate";
 
 export async function createBooking(form: FormData) {
   const get = (key: string, max: number) =>
@@ -33,8 +34,17 @@ export async function createBooking(form: FormData) {
 
   try {
     await sendBookingEmail(
-      `New booking: ${service}`,
-      `Name: ${name}\nPhone: ${phone}\nService: ${service}\nAddress: ${address}\nDate: ${date}\nMessage: ${message}`,
+      `New booking ${reference}: ${service}`,
+      `Ref: ${reference}\nName: ${name}\nPhone: ${phone}\nService: ${service}\nAddress: ${address}\nDate: ${date}\nMessage: ${message}`,
+      bookingEmailHtml({
+        reference,
+        name,
+        phone,
+        service,
+        address,
+        date,
+        message,
+      }),
     );
   } catch (error) {
     // The booking is already saved, so don't fail the customer

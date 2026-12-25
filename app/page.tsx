@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { BellRing, Check, MapPin, MessageCircle, Zap } from "lucide-react";
 import ServiceGrid from "@/components/ServiceGrid";
-import { site } from "@/lib/site";
 import Photo from "@/components/Photo";
 import Reviews from "@/components/Reviews";
-import CtaBanner from "@/components/CtaBanner";
-import { BellRing, MapPin, MessageCircle, Zap } from "lucide-react";
 import MapEmbed from "@/components/MapEmbed";
+import CtaBanner from "@/components/CtaBanner";
+import BookingForm from "@/components/BookingForm";
+import { site } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -38,12 +39,12 @@ export default function Home() {
               machines at {site.address}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/book"
-                className="rounded-xl bg-accent-500 px-6 py-3 font-bold text-slate-950 shadow-lg transition hover:bg-accent-300"
+              <a
+                href="#book"
+                className="rounded-xl bg-accent-500 px-6 py-3 font-bold text-slate-950 shadow-lg transition hover:bg-accent-400"
               >
                 Book a Repair
-              </Link>
+              </a>
               <a
                 href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
@@ -100,21 +101,45 @@ export default function Home() {
       <section className="mx-auto max-w-5xl px-6 py-14">
         <h2 className="text-3xl font-extrabold">Our Services</h2>
         <p className="mb-6 mt-1 text-slate-600">
-          Pick what you need, and we'll take it from there.
+          Pick what you need, and we&apos;ll take it from there.
         </p>
         <ServiceGrid />
       </section>
-      <section className="border-b border-gray-300">
-        <ul className="mx-auto grid max-w-5xl gap-2 p-4 text-center font-semibold sm:grid-cols-3">
-          <li>Book online in a minute</li>
-          <li>Confirmation on WhatsApp</li>
-          <li>Follow-up on every request</li>
-        </ul>
+
+      <section
+        id="book"
+        className="scroll-mt-24 bg-gradient-to-br from-blue-50 to-white px-6 py-14"
+      >
+        <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-extrabold">
+              Book a repair in one minute
+            </h2>
+            <p className="mt-2 text-slate-600">
+              Tell us what needs fixing. We contact you, confirm your visit on
+              WhatsApp and keep you updated.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                "Fill in the short form",
+                "We call or message you to confirm",
+                "Track your request with your reference",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white">
+                    <Check aria-hidden className="h-4 w-4" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200">
+            <BookingForm />
+          </div>
+        </div>
       </section>
-      <section className="mx-auto max-w-5xl p-6">
-        <h2 className="mb-4 text-2xl font-bold">Our Services</h2>
-        <ServiceGrid />
-      </section>
+
       <section className="mx-auto max-w-5xl p-6">
         <h2 className="mb-4 text-2xl font-bold">How It Works</h2>
         <ol className="grid gap-4 sm:grid-cols-3">
@@ -161,6 +186,7 @@ export default function Home() {
           </details>
         ))}
       </section>
+
       <CtaBanner />
     </main>
   );

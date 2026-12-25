@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { sql } from "@/lib/db";
 import { isAdmin } from "@/lib/auth";
 import { site } from "@/lib/site";
 import { toIntl } from "@/lib/phone";
 import { updateStatus } from "./actions";
+import { logout } from "./login/actions";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +22,7 @@ export default async function AdminPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
-  if (!isAdmin((await headers()).get("authorization"))) {
+  if (!(await isAdmin())) {
     return <p className="p-6">Unauthorized</p>;
   }
 
@@ -58,12 +58,19 @@ export default async function AdminPage({
             Showing {bookings.length} booking(s)
           </p>
         </div>
-        <Link
-          href="/"
-          className="rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25"
-        >
-          View site
-        </Link>
+        <div className="flex gap-2">
+          <Link
+            href="/"
+            className="rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25"
+          >
+            View site
+          </Link>
+          <form action={logout}>
+            <button className="rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25">
+              Log out
+            </button>
+          </form>
+        </div>
       </div>
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">

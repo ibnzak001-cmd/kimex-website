@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { site } from "@/lib/site";
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
@@ -8,11 +9,16 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export async function sendBookingEmail(subject: string, text: string) {
+export async function sendBookingEmail(
+  subject: string,
+  text: string,
+  html?: string,
+) {
   await transporter.sendMail({
-    from: process.env.GMAIL_USER,
+    from: `"${site.name} Website" <${process.env.GMAIL_USER}>`,
     to: process.env.NOTIFY_EMAIL,
     subject,
     text,
+    html,
   });
 }

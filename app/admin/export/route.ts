@@ -10,8 +10,8 @@ const cell = (value: unknown) => {
   return `"${text.replace(/"/g, '""')}"`;
 };
 
-export async function GET(request: Request) {
-  if (!isAdmin(request.headers.get("authorization"))) {
+export async function GET() {
+  if (!(await isAdmin())) {
     return new Response("Unauthorized", { status: 401 });
   }
 
