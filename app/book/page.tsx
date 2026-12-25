@@ -58,14 +58,7 @@ export default async function BookPage({
           autoComplete="off"
           className="hidden"
         />
-        <button
-          className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white"
-          bg-accent-500
-          p-3
-          font-bold
-          text-slate-950
-          hover:bg-accent-400
-        >
+        <button className="w-full rounded-lg bg-accent-500 p-3 font-bold text-slate-950 hover:bg-accent-400">
           Send Request
         </button>
       </form>

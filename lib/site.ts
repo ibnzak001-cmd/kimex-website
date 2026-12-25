@@ -59,4 +59,7 @@ export const site = {
       a: "AC installation, maintenance and servicing, plus fridge and washing machine repair.",
     },
   ],
+  mapEmbed:
+    "https://maps.google.com/maps?q=7.9597967,4.2128337&z=15&output=embed",
+  mapLink: "https://maps.app.goo.gl/2tFSLTB1CcnXRuNLA",
 };

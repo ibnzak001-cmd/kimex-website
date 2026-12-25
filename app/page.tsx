@@ -4,7 +4,8 @@ import { site } from "@/lib/site";
 import Photo from "@/components/Photo";
 import Reviews from "@/components/Reviews";
 import CtaBanner from "@/components/CtaBanner";
-import { BellRing, MessageCircle, Zap } from "lucide-react";
+import { BellRing, MapPin, MessageCircle, Zap } from "lucide-react";
+import MapEmbed from "@/components/MapEmbed";
 
 export default function Home() {
   return (
@@ -60,25 +61,21 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white/10 p-6 shadow-2xl ring-1 ring-white/20 backdrop-blur">
-            <h2 className="text-xl font-bold">What we fix</h2>
-            <ul className="mt-4 space-y-3">
-              {site.services.map((s) => (
-                <li
-                  key={s.title}
-                  className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3"
-                >
-                  <span className="h-2.5 w-2.5 rounded-full bg-cyan-300" />
-                  {s.title}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/book"
-              className="mt-5 block rounded-xl bg-white py-3 text-center font-semibold text-blue-700"
+          <div className="rounded-3xl bg-white/10 p-4 shadow-2xl ring-1 ring-white/20 backdrop-blur">
+            <h2 className="mb-3 flex items-center gap-2 px-2 text-xl font-bold">
+              <MapPin aria-hidden className="h-5 w-5 text-accent-400" />
+              Find us
+            </h2>
+            <MapEmbed className="h-64" />
+            <p className="px-2 pb-1 pt-3 text-blue-100">{site.address}</p>
+            <a
+              href={site.mapLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-2 mt-2 block rounded-xl bg-white py-3 text-center font-semibold text-blue-700"
             >
-              Request a quote
-            </Link>
+              Open in Google Maps
+            </a>
           </div>
         </div>
       </section>

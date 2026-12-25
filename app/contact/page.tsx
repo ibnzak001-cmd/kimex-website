@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import Link from "next/link";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
+import MapEmbed from "@/components/MapEmbed";
 
 export default function Contact() {
   return (
@@ -39,6 +40,10 @@ export default function Contact() {
           <h2 className="mt-2 font-bold">Visit us</h2>
           <p className="text-slate-600">{site.address}</p>
         </div>
+      </div>
+      <div className="mt-6">
+        <MapEmbed className="h-80" />
+        <p className="mt-2 text-slate-600">{site.address}</p>
       </div>
       <Link
         href="/book"

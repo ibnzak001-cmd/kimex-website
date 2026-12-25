@@ -21,6 +21,12 @@ export default async function Thanks({
       >
         Send details on WhatsApp
       </a>
+      <Link
+        href={`/track?ref=${encodeURIComponent(ref)}`}
+        className="block rounded-lg border border-blue-600 p-3 font-semibold text-blue-600"
+      >
+        Track your request
+      </Link>
       <Link href="/" className="underline">
         Back to home
       </Link>

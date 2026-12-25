@@ -9,6 +9,7 @@ const links = [
   ["Pricing", "/pricing"],
   ["About", "/about"],
   ["Contact", "/contact"],
+  ["Track", "/track"],
   ["Book Now", "/book"],
 ];
 
